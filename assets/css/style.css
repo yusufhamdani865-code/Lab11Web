@@ -1,0 +1,141 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    color: #263238;
+}
+
+header, footer {
+    background: #eaf2f8;
+    padding: 18px;
+    text-align: center;
+}
+
+.layout {
+    display: flex;
+    min-height: 400px;
+}
+
+nav {
+    width: 220px;
+    padding: 20px;
+    background: #dce8f0;
+}
+
+nav a {
+    display: block;
+    margin: 14px 0;
+    color: #145a86;
+    text-decoration: none;
+}
+
+main {
+    flex: 1;
+    padding: 24px;
+    background: white;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: left;
+}
+
+th {
+    background: #eaf2f8;
+}
+
+input, select, textarea {
+    padding: 8px;
+    margin: 5px 0;
+}
+
+button {
+    padding: 9px 15px;
+    background: #26734d;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+.gambar-barang {
+    width: 75px;
+    height: 75px;
+    object-fit: contain;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 4px;
+    background: white;
+}
+
+
+.card {
+    background: #ffffff;
+    border: 1px solid #e0e5e9;
+    border-radius: 8px;
+    padding: 20px;
+    margin: 15px 0;
+}
+
+.card h3 {
+    color: #26734d;
+    margin-top: 15px;
+}
+
+nav h3 {
+    font-size: 16px;
+    margin-top: 25px;
+}
+
+nav a {
+    padding: 8px;
+    border-radius: 5px;
+}
+
+nav a:hover {
+    background: #c7dbe8;
+}
+
+/* Tombol Ubah */
+.btn-ubah {
+    display: inline-block;
+    background-color: #198754;
+    color: white;
+    padding: 10px 18px;
+    text-decoration: none;
+    border-radius: 4px;
+    margin-right: 5px;
+}
+
+.btn-ubah:hover {
+    background-color: #146c43;
+    color: white;
+}
+
+/* Tombol Hapus */
+.btn-hapus {
+    display: inline-block;
+    background-color: #dc3545;
+    color: white;
+    padding: 10px 18px;
+    text-decoration: none;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.btn-hapus:hover {
+    background-color: #bb2d3b;
+    color: white;
+}
