@@ -1,8 +1,7 @@
 # Praktikum 10 — PHP OOP dan Framework Modular
 
-\<p align="center">   \<strong>Laporan Tugas Praktikum Pemrograman Web\</strong>\<br>   \<strong>PHP OOP dan Framework Modular\</strong> \</p>
-
-\<p align="center">   \<img src="[https://img.shields.io/badge/PHP-OOP-777BB4?logo=php&logoColor=white](https://img.shields.io/badge/PHP-OOP-777BB4?logo=php\&logoColor=white)" alt="PHP">   \<img src="[https://img.shields.io/badge/Database-MySQL-blue?logo=mysql&logoColor=white](https://img.shields.io/badge/Database-MySQL-blue?logo=mysql\&logoColor=white)" alt="MySQL">   \<img src="[https://img.shields.io/badge/Server-XAMPP-orange?logo=apache&logoColor=white](https://img.shields.io/badge/Server-XAMPP-orange?logo=apache\&logoColor=white)" alt="XAMPP">   \<img src="[https://img.shields.io/badge/Editor-VS%20Code-blue?logo=visualstudiocode&logoColor=white](https://img.shields.io/badge/Editor-VS%20Code-blue?logo=visualstudiocode\&logoColor=white)" alt="Visual Studio Code"> \</p>
+**Laporan Tugas Praktikum Pemrograman Web**  
+**PHP OOP dan Framework Modular**
 
 ## Informasi Praktikum
 
@@ -151,69 +150,69 @@ Screenshot hasil pengerjaan disimpan di folder `Screenshot/`.
 
 ### Hasil Latihan PHP OOP
 
-**SS1 — Class dan Object Mobil**
+**ss1 — Class dan Object Mobil**
 
+![ss1](Screenshot/ss1.png)
 
+**ss2 — Class dan Object Mahasiswa**
 
-**SS2 — Class dan Object Mahasiswa**
+![ss2](Screenshot/ss2.png)
 
+**ss3 — Class Form**
 
+![ss3](Screenshot/ss3.png)
 
-**SS3 — Class Form**
+**ss4 — Penggunaan Form**
 
+![ss4](Screenshot/ss4.png)
 
+**ss5 — Pengujian Database**
 
-**SS4 — Penggunaan Form**
-
-
-
-**SS5 — Pengujian Database**
-
-
+![ss5](Screenshot/ss5.png)
 
 ### Hasil Framework Modular
 
-**SS6 — Struktur Direktori Project**
+**ss6 — Struktur Direktori Project**
 
+![ss6](Screenshot/ss6.png)
 
+**ss7 — Penerapan Template**
 
-**SS7 — Penerapan Template**
+![ss7](Screenshot/ss7.png)
 
+**ss8 — Pengujian Routing**
 
+![ss8](Screenshot/ss8.png)
 
-**SS8 — Pengujian Routing**
+**ss9 — Halaman 404**
 
-
-
-**SS9 — Halaman 404**
-
-
+![ss9](Screenshot/ss9.png)
 
 ### Hasil Integrasi CRUD Barang
 
-**SS10 — Daftar Data Barang**
+**ss10 — Daftar Data Barang**
 
+![ss10](Screenshot/ss10.png)
 
+**ss11 — Form Tambah Barang**
 
-**SS11 — Form Tambah Barang**
+![ss11](Screenshot/ss11.png)
 
+**ss12 — Hasil Penambahan Barang**
 
+![ss12](Screenshot/ss12.png)
 
-**SS12 — Hasil Penambahan Barang**
+**ss13 — Form Ubah Barang**
 
+![ss13](Screenshot/ss13.png)
 
+**ss14 — Hasil Perubahan Barang**
 
-**SS13 — Form Ubah Barang**
+![ss14](Screenshot/ss14.png)
 
+**ss15 — Hasil Penghapusan Barang**
 
-
-**SS14 — Hasil Perubahan Barang**
-
-
-
-**SS15 — Hasil Penghapusan Barang**
-
-
+![ss15](Screenshot/ss15.png)
 
 ## Kesimpulan
 
@@ -229,6 +228,4 @@ Repository ini digunakan untuk menyimpan source code, folder screenshot, dan dok
 
 ---
 
-\<p align="center">
-&#x20; \<sub>Praktikum Pemrograman Web · Teknik Informatika · Universitas Pelita Bangsa\</sub>
-\</p>
+*Praktikum Pemrograman Web · Teknik Informatika · Universitas Pelita Bangsa*
