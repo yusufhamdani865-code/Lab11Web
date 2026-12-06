@@ -1,234 +1,234 @@
-Saya ingin membuat laporan praktikum berdasarkan pekerjaan yang telah saya lakukan. Susun laporan menggunakan data dan keterangan berikut. Jangan mengarang kegiatan, hasil pengujian, atau fitur yang belum dipastikan berhasil.
+# Praktikum 10 — PHP OOP dan Framework Modular
 
-# IDENTITAS DAN JUDUL PRAKTIKUM
+\<p align="center">   \<strong>Laporan Tugas Praktikum Pemrograman Web\</strong>\<br>   \<strong>PHP OOP dan Framework Modular\</strong> \</p>
 
-Judul: Praktikum 10 — PHP OOP dan Framework Modular
+\<p align="center">   \<img src="[https://img.shields.io/badge/PHP-OOP-777BB4?logo=php&logoColor=white](https://img.shields.io/badge/PHP-OOP-777BB4?logo=php\&logoColor=white)" alt="PHP">   \<img src="[https://img.shields.io/badge/Database-MySQL-blue?logo=mysql&logoColor=white](https://img.shields.io/badge/Database-MySQL-blue?logo=mysql\&logoColor=white)" alt="MySQL">   \<img src="[https://img.shields.io/badge/Server-XAMPP-orange?logo=apache&logoColor=white](https://img.shields.io/badge/Server-XAMPP-orange?logo=apache\&logoColor=white)" alt="XAMPP">   \<img src="[https://img.shields.io/badge/Editor-VS%20Code-blue?logo=visualstudiocode&logoColor=white](https://img.shields.io/badge/Editor-VS%20Code-blue?logo=visualstudiocode\&logoColor=white)" alt="Visual Studio Code"> \</p>
 
-Topik: Class, Object, Class Library, Form, Database, dan Routing.
+## Informasi Praktikum
 
-Project: `lab10_php_oop`
+| Keterangan    | Detail                    |
+| ------------- | ------------------------- |
+| Nama          | Yusuf Hamdani             |
+| NIM           | 312510049                 |
+| Kelas         | I.25.3D                   |
+| Program Studi | Teknik Informatika        |
+| Fakultas      | Fakultas Teknik           |
+| Universitas   | Universitas Pelita Bangsa |
+| Repository    | `lab10_php_oop`           |
 
-Lokasi project:
-`C:\xampp\htdocs\lab10_php_oop`
+## Deskripsi
 
-Tools yang digunakan:
-- Visual Studio Code untuk menulis dan mengelola kode.
-- XAMPP sebagai server lokal.
-- Apache untuk menjalankan aplikasi PHP.
-- MySQL untuk pengelolaan database.
-- Browser untuk menguji aplikasi.
+Repository ini berisi hasil **Praktikum 10 — PHP OOP dan Framework Modular** pada mata kuliah Pemrograman Web. Praktikum berfokus pada penerapan konsep Object-Oriented Programming (OOP) menggunakan PHP, pembuatan class library, pengolahan form, koneksi database, serta penyusunan aplikasi menggunakan struktur modular.
 
-# 1. TUJUAN PRAKTIKUM
+Pada tahap akhir, konsep tersebut diterapkan dalam aplikasi pengelolaan data barang menggunakan fitur CRUD (Create, Read, Update, Delete).
 
-Laporan membahas tujuan berikut:
-1. Memahami konsep Object-Oriented Programming (OOP) pada PHP.
-2. Memahami penggunaan class, object, property, method, dan constructor.
-3. Membuat dan menggunakan class library.
-4. Menggunakan class Form untuk membangun form input.
-5. Menggunakan class Database untuk mengelola koneksi dan operasi database.
-6. Memahami struktur aplikasi modular.
-7. Menerapkan template dan routing.
-8. Mengintegrasikan konsep OOP dan framework modular ke aplikasi CRUD barang.
+## Tujuan Praktikum
 
-# 2. STRUKTUR PROJECT
+- Memahami konsep OOP pada PHP.
+- Menggunakan class, object, property, method, dan constructor.
+- Membuat dan menggunakan class library.
+- Menerapkan class Form untuk membuat formulir input.
+- Menggunakan class Database untuk mengelola koneksi dan operasi database.
+- Memahami struktur aplikasi modular.
+- Menerapkan template dan routing.
+- Mengintegrasikan OOP dan framework modular pada aplikasi CRUD barang.
 
-Project menggunakan susunan direktori berikut:
+## Teknologi dan Peralatan
+
+- **PHP** — bahasa pemrograman untuk membangun aplikasi.
+- **MySQL** — mengelola dan menyimpan data barang.
+- **XAMPP** — menyediakan server lokal.
+- **Apache** — menjalankan aplikasi PHP.
+- **Visual Studio Code** — menulis dan mengedit kode program.
+- **Web Browser** — menjalankan dan menguji aplikasi.
+
+## Struktur Repository
 
 ```text
 lab10_php_oop/
-│
 ├── index.php
 ├── config.php
-│
 ├── class/
 │   ├── Mobil.php
 │   ├── Mahasiswa.php
 │   ├── Form.php
 │   └── Database.php
-│
 ├── modules/
 │   └── barang/
 │       ├── index.php
 │       ├── tambah.php
 │       ├── ubah.php
 │       └── hapus.php
-│
 ├── template/
 │   ├── header.php
 │   ├── sidebar.php
 │   └── footer.php
-│
 ├── assets/
 │   └── css/
 │       └── style.css
-│
 ├── latihan/
 │   ├── mobil.php
 │   ├── mahasiswa.php
 │   ├── form_input.php
 │   ├── proses_form.php
 │   └── uji_database.php
-│
-└── gambar/
+├── gambar/
+├── Screenshot/
+└── README.md
 ```
 
-Penjelasan struktur:
-- `index.php`: halaman utama dan pengatur routing.
-- `config.php`: konfigurasi koneksi database.
-- `class/`: menyimpan class yang digunakan kembali.
-- `modules/barang/`: menyimpan halaman CRUD barang.
-- `template/`: menyimpan header, sidebar, dan footer.
-- `assets/css/`: menyimpan stylesheet aplikasi.
-- `latihan/`: menyimpan file latihan OOP, Form, dan Database.
-- `gambar/`: menyimpan gambar barang.
+## Persiapan dan Cara Menjalankan
 
-Catatan: Project menggunakan nama folder `modules`, bukan `module`.
+1. Pastikan XAMPP sudah terpasang pada komputer.
+2. Simpan folder project `lab10_php_oop` di dalam direktori `C:\xampp\htdocs\`.
+3. Buka XAMPP Control Panel.
+4. Jalankan Apache dan MySQL.
+5. Buka database melalui phpMyAdmin.
+6. Pastikan database `latihan1` dan tabel `data_barang` sudah tersedia.
+7. Buka folder project menggunakan Visual Studio Code.
+8. Jalankan aplikasi melalui browser dengan alamat berikut:
 
-# 3. DATABASE
+```text
+http://localhost/lab10_php_oop/
+```
 
-Database yang digunakan adalah `latihan1`, dengan tabel `data_barang`.
+## Materi dan Latihan
 
-Tabel digunakan untuk menyimpan informasi:
-- `id_barang`
-- `nama`
-- `kategori`
-- `harga_jual`
-- `harga_beli`
-- `stok`
-- `gambar`
+### 1. Class dan Object Mobil
 
-Class Database digunakan untuk mengelola operasi terhadap data barang.
+Membuat class `Mobil` dengan property warna, merek, dan harga. Class dilengkapi constructor serta method untuk menampilkan informasi dan mengubah warna mobil.
 
-# 4. URAIAN KEGIATAN PRAKTIKUM
+### 2. Class dan Object Mahasiswa
 
-## A. Penerapan PHP OOP
+Menerapkan konsep class dan object untuk mengelola data mahasiswa menggunakan property dan method.
 
-Pada tahap awal dilakukan latihan pembuatan class dan object menggunakan PHP.
+### 3. Class Form
 
-- Class Mobil: membuat class Mobil dengan property warna, merek, dan harga serta method untuk menampilkan informasi dan mengganti warna.
-- Class Mahasiswa: menerapkan konsep class dan object untuk mengelola data mahasiswa.
-- Class Form: membuat class untuk menghasilkan elemen form input.
-- Penggunaan Form: menerapkan class Form pada halaman input dan memproses data yang dikirimkan.
-- Class Database: membuat dan menguji class untuk mengelola koneksi database.
+Membuat class `Form` untuk membangun elemen formulir input agar kode lebih terstruktur dan dapat digunakan kembali.
 
-## B. Framework Modular
+### 4. Penggunaan Form
 
-Tahap selanjutnya adalah menyusun aplikasi menggunakan struktur modular.
+Menggunakan class Form pada halaman input dan memproses data yang dikirimkan melalui formulir.
 
-Pekerjaan meliputi:
-- Menyusun struktur direktori project.
-- Memisahkan bagian header, sidebar, dan footer ke dalam file template.
-- Menggunakan `index.php` sebagai front controller.
-- Mengatur routing untuk mengakses halaman aplikasi.
-- Menyiapkan penanganan halaman yang tidak ditemukan atau 404.
-- Menggunakan struktur modular untuk mengelola halaman CRUD.
+### 5. Class Database
 
-## C. Integrasi CRUD Barang
+Membuat dan menguji class `Database` untuk mengelola koneksi serta operasi terhadap database MySQL.
 
-Tahap akhir mengintegrasikan konsep OOP dan framework modular ke aplikasi pengelolaan data barang.
+## Framework Modular
 
-Fitur yang dikembangkan:
-1. Read: menampilkan daftar barang dari database.
-2. Create: menambahkan data barang baru.
-3. Update: mengubah data barang.
-4. Delete: menghapus data barang.
+### 1. Struktur Direktori
 
-Halaman CRUD disimpan di dalam `modules/barang/`, sedangkan operasi database dikelola melalui class Database.
+Menyusun project ke dalam beberapa folder berdasarkan fungsinya, seperti `class`, `modules`, `template`, `assets`, dan `latihan`.
 
-Halaman daftar barang menampilkan gambar, nama barang, kategori, harga jual, harga beli, stok, dan kolom aksi.
+### 2. Template
 
-Tampilan tombol aksi juga disesuaikan:
-- Tombol Ubah menggunakan warna hijau.
-- Tombol Hapus menggunakan warna merah.
-- Penghapusan data menggunakan metode POST dan konfirmasi sebelum proses dilakukan.
+Memisahkan komponen tampilan menjadi `header.php`, `sidebar.php`, dan `footer.php` agar dapat digunakan bersama pada halaman aplikasi.
 
-# 5. DAFTAR DAN KETERANGAN SCREENSHOT
+### 3. Routing
 
-Gunakan seluruh screenshot berikut sebagai dokumentasi laporan. Setiap gambar harus ditempatkan tepat setelah penjelasan kegiatan yang sesuai.
+Menggunakan `index.php` sebagai pengatur halaman. Parameter halaman digunakan untuk mengarahkan pengguna ke modul yang sesuai.
 
-## A. Latihan PHP OOP
+### 4. Halaman 404
 
-**SS1 — `ss1_mobil.png`**
-Menampilkan hasil latihan Class dan Object Mobil. Dokumentasikan penggunaan property, constructor, object, dan method pada class Mobil.
+Menyiapkan penanganan halaman 404 ketika pengguna mengakses rute yang tidak tersedia.
 
-**SS2 — `ss2_mahasiswa.png`**
-Menampilkan hasil latihan Class dan Object Mahasiswa. Jelaskan penerapan class dan object untuk mengelola data mahasiswa.
+## Integrasi CRUD Barang
 
-**SS3 — `ss3_form.png`**
-Menampilkan hasil pembuatan class Form. Jelaskan fungsi class Form dalam membangun elemen input secara terstruktur.
+Aplikasi CRUD barang menggunakan database `latihan1` dengan tabel `data_barang`. Tabel tersebut menyimpan informasi berupa ID barang, nama, kategori, harga jual, harga beli, stok, dan gambar.
 
-**SS4 — `ss4_form_input.png`**
-Menampilkan penggunaan class Form pada halaman input serta hasil pemrosesan data yang dikirimkan.
+Fitur yang diterapkan meliputi:
 
-**SS5 — `ss5_database.png`**
-Menampilkan hasil pengujian koneksi Database. Jelaskan peran class Database dalam mengelola koneksi dan operasi database.
+- **Create** — menambahkan data barang baru melalui formulir.
+- **Read** — menampilkan daftar barang dari database.
+- **Update** — mengubah informasi barang berdasarkan ID.
+- **Delete** — menghapus data barang dengan konfirmasi sebelum proses dilakukan.
 
-## B. Framework Modular
+Halaman CRUD ditempatkan di dalam folder `modules/barang`, sedangkan operasi database dikelola melalui class `Database`.
 
-**SS6 — `ss6_struktur.png`**
-Menampilkan struktur direktori project `lab10_php_oop` melalui Visual Studio Code. Jelaskan pembagian folder berdasarkan tanggung jawab masing-masing.
+## Dokumentasi Hasil Praktikum
 
-**SS7 — `ss7_template.png`**
-Menampilkan aplikasi dengan komponen header, sidebar, dan footer. Jelaskan penggunaan template bersama agar tampilan halaman lebih konsisten dan tidak perlu menulis ulang bagian yang sama.
+Screenshot hasil pengerjaan disimpan di folder `Screenshot/`.
 
-**SS8 — `ss8_routing.png`**
-Menampilkan pengujian routing melalui `index.php`. Jelaskan bagaimana parameter halaman digunakan untuk mengarahkan pengguna ke modul yang sesuai.
+### Hasil Latihan PHP OOP
 
-**SS9 — `ss9_404.png`**
-Menampilkan halaman 404 ketika pengguna mengakses rute yang tidak tersedia. Jelaskan fungsi penanganan halaman yang tidak ditemukan.
+**SS1 — Class dan Object Mobil**
 
-## C. Integrasi CRUD Barang
 
-**SS10 — `ss10_barang.png`**
-Menampilkan halaman daftar barang. Jelaskan proses membaca data dari database dan menampilkannya dalam tabel yang memuat gambar, nama, kategori, harga jual, harga beli, stok, serta tombol aksi.
 
-**SS11 — `ss11_tambah.png`**
-Menampilkan halaman form tambah barang. Jelaskan fungsi form untuk memasukkan data barang baru.
+**SS2 — Class dan Object Mahasiswa**
 
-**SS12 — `ss12_tambah_berhasil.png`**
-Menampilkan halaman daftar barang setelah proses penambahan data. Jelaskan bahwa data baru ditampilkan pada daftar barang apabila pengujian berhasil.
 
-**SS13 — `ss13_ubah.png`**
-Menampilkan halaman form ubah barang. Jelaskan proses mengambil data berdasarkan ID dan menampilkan data tersebut ke dalam form untuk diedit.
 
-**SS14 — `ss14_ubah_berhasil.png`**
-Menampilkan daftar barang setelah perubahan data. Jelaskan hasil proses update apabila data berhasil diperbarui.
+**SS3 — Class Form**
 
-**SS15 — `ss15_hapus.png`**
-Menampilkan daftar barang setelah proses penghapusan. Jelaskan proses delete dan konfirmasi penghapusan data.
 
-# 6. KETENTUAN PENULISAN LAPORAN
 
-Susun laporan dengan ketentuan berikut:
+**SS4 — Penggunaan Form**
 
-1. Gunakan bahasa Indonesia yang formal, sederhana, dan alami seperti laporan mahasiswa.
-2. Jangan menggunakan bahasa yang terlalu kaku atau terkesan dibuat oleh AI.
-3. Penjelasan harus sesuai dengan kegiatan yang benar-benar dilakukan.
-4. Jangan membuat penjelasan kode yang terlalu panjang.
-5. Jelaskan tujuan setiap tahap dan hasil yang diperoleh.
-6. Letakkan screenshot tepat di bawah penjelasan kegiatan terkait.
-7. Gunakan penomoran subbab yang konsisten.
-8. Jangan mengulang penjelasan yang sama pada beberapa bagian.
-9. Buat kesimpulan berdasarkan pemahaman dan hasil praktikum.
-10. Jangan menyatakan fitur berhasil apabila hasil pengujiannya belum dikonfirmasi.
 
-# 7. SUSUNAN LAPORAN YANG DIINGINKAN
 
-Susun laporan dengan urutan:
+**SS5 — Pengujian Database**
 
-1. Judul Praktikum
-2. Tujuan Praktikum
-3. Dasar Teori
-4. Alat dan Bahan
-5. Langkah Kerja dan Hasil Praktikum
-   - Penerapan PHP OOP
-   - Pembuatan Class Form dan Database
-   - Framework Modular
-   - Integrasi CRUD Barang
-6. Kesimpulan
 
-Untuk bagian Langkah Kerja dan Hasil Praktikum, masukkan screenshot SS1 sampai SS15 sesuai urutan dan keterangannya.
 
-Buat laporan yang ringkas tetapi tetap menjelaskan proses pengerjaan, fungsi setiap bagian, dan hasil praktikum. Jangan hanya menuliskan daftar screenshot tanpa penjelasan.
+### Hasil Framework Modular
 
-Jika ada informasi yang belum tersedia, jangan mengarang. Berikan tanda bahwa informasi tersebut perlu dikonfirmasi terlebih dahulu.`
+**SS6 — Struktur Direktori Project**
+
+
+
+**SS7 — Penerapan Template**
+
+
+
+**SS8 — Pengujian Routing**
+
+
+
+**SS9 — Halaman 404**
+
+
+
+### Hasil Integrasi CRUD Barang
+
+**SS10 — Daftar Data Barang**
+
+
+
+**SS11 — Form Tambah Barang**
+
+
+
+**SS12 — Hasil Penambahan Barang**
+
+
+
+**SS13 — Form Ubah Barang**
+
+
+
+**SS14 — Hasil Perubahan Barang**
+
+
+
+**SS15 — Hasil Penghapusan Barang**
+
+
+
+## Kesimpulan
+
+Praktikum PHP OOP dan Framework Modular memberikan pemahaman mengenai penerapan konsep OOP dalam PHP, penggunaan class library, pengolahan form, serta pengelolaan database. Selain itu, melalui penyusunan framework modular, saya memahami cara memisahkan bagian aplikasi berdasarkan fungsinya, menggunakan template bersama, dan mengatur halaman melalui routing.
+
+Penerapan konsep tersebut pada aplikasi CRUD barang juga memberikan pengalaman dalam mengelola data menggunakan PHP dan MySQL dengan struktur project yang lebih terorganisir.
+
+## Repository
+
+Repository GitHub praktikum: **`lab10_php_oop`**
+
+Repository ini digunakan untuk menyimpan source code, folder screenshot, dan dokumentasi hasil pengerjaan Praktikum 10 — PHP OOP dan Framework Modular.
+
+---
+
+\<p align="center">
+&#x20; \<sub>Praktikum Pemrograman Web · Teknik Informatika · Universitas Pelita Bangsa\</sub>
+\</p>
