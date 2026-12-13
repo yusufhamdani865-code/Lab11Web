@@ -29,9 +29,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 ? "Data barang berhasil ditambahkan."
                 : "Gagal menambah data.";
         } catch (Throwable $e) {
-            error_log($e->getMessage());
-            // DEBUG sementara, nanti ganti lagi ke pesan umum
-            $pesan = "DEBUG: " . $e->getMessage();
+             error_log($e->getMessage());
+             $pesan = "Terjadi kesalahan saat menambahkan barang.";
         }
     }
 }

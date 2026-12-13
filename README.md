@@ -1,44 +1,44 @@
-# Praktikum 10 — PHP OOP dan Framework Modular
+# Praktikum 11 — Autentikasi dan Manajemen Sesi PHP
 
 **Laporan Tugas Praktikum Pemrograman Web**  
-**PHP OOP dan Framework Modular**
+**Autentikasi dan Manajemen Sesi PHP**
 
 ## Informasi Praktikum
 
-| Keterangan    | Detail                    |
-| ------------- | ------------------------- |
-| Nama          | Yusuf Hamdani             |
-| NIM           | 312510049                 |
-| Kelas         | I.25.3D                   |
-| Program Studi | Teknik Informatika        |
-| Fakultas      | Fakultas Teknik           |
-| Universitas   | Universitas Pelita Bangsa |
-| Repository    | `lab10_php_oop`           |
+| Keterangan | Detail |
+|---|---|
+| Nama | Yusuf Hamdani |
+| NIM | 312510049 |
+| Kelas | I.25.3D |
+| Program Studi | Teknik Informatika |
+| Fakultas | Fakultas Teknik |
+| Universitas | Universitas Pelita Bangsa |
+| Repository | `lab10_php_oop` |
 
 ## Deskripsi
 
-Repository ini berisi hasil **Praktikum 10 — PHP OOP dan Framework Modular** pada mata kuliah Pemrograman Web. Praktikum berfokus pada penerapan konsep Object-Oriented Programming (OOP) menggunakan PHP, pembuatan class library, pengolahan form, koneksi database, serta penyusunan aplikasi menggunakan struktur modular.
+Praktikum 11 membahas penerapan autentikasi dan manajemen sesi menggunakan PHP. Praktikum ini merupakan pengembangan dari project Praktikum 10 dengan menambahkan fitur registrasi, login, logout, dashboard pengguna, serta pembatasan hak akses berdasarkan role.
 
-Pada tahap akhir, konsep tersebut diterapkan dalam aplikasi pengelolaan data barang menggunakan fitur CRUD (Create, Read, Update, Delete).
+Pengembangan dilakukan menggunakan PHP dan MySQL dengan memanfaatkan struktur project modular yang telah dibuat sebelumnya.
 
 ## Tujuan Praktikum
 
-- Memahami konsep OOP pada PHP.
-- Menggunakan class, object, property, method, dan constructor.
-- Membuat dan menggunakan class library.
-- Menerapkan class Form untuk membuat formulir input.
-- Menggunakan class Database untuk mengelola koneksi dan operasi database.
-- Memahami struktur aplikasi modular.
-- Menerapkan template dan routing.
-- Mengintegrasikan OOP dan framework modular pada aplikasi CRUD barang.
+- Memahami konsep autentikasi pada PHP.
+- Memahami penggunaan session untuk mengelola status login pengguna.
+- Membuat fitur registrasi dan login.
+- Menerapkan proses logout.
+- Mengelola data pengguna menggunakan database MySQL.
+- Menerapkan pembatasan akses halaman berdasarkan status login.
+- Memahami pembagian hak akses berdasarkan role admin dan user.
 
 ## Teknologi dan Peralatan
 
-- **PHP** — bahasa pemrograman untuk membangun aplikasi.
-- **MySQL** — mengelola dan menyimpan data barang.
+- **PHP** — bahasa pemrograman untuk membangun fitur autentikasi.
+- **MySQL** — mengelola dan menyimpan data pengguna.
 - **XAMPP** — menyediakan server lokal.
 - **Apache** — menjalankan aplikasi PHP.
 - **Visual Studio Code** — menulis dan mengedit kode program.
+- **phpMyAdmin** — mengelola database.
 - **Web Browser** — menjalankan dan menguji aplikasi.
 
 ## Struktur Repository
@@ -46,13 +46,16 @@ Pada tahap akhir, konsep tersebut diterapkan dalam aplikasi pengelolaan data bar
 ```text
 lab10_php_oop/
 ├── index.php
-├── config.php
 ├── class/
-│   ├── Mobil.php
-│   ├── Mahasiswa.php
-│   ├── Form.php
+│   ├── Auth.php
 │   └── Database.php
 ├── modules/
+│   ├── auth/
+│   │   ├── register.php
+│   │   ├── login.php
+│   │   └── logout.php
+│   ├── dashboard/
+│   │   └── index.php
 │   └── barang/
 │       ├── index.php
 │       ├── tambah.php
@@ -62,17 +65,8 @@ lab10_php_oop/
 │   ├── header.php
 │   ├── sidebar.php
 │   └── footer.php
-├── assets/
-│   └── css/
-│       └── style.css
-├── latihan/
-│   ├── mobil.php
-│   ├── mahasiswa.php
-│   ├── form_input.php
-│   ├── proses_form.php
-│   └── uji_database.php
-├── gambar/
 ├── Screenshot/
+├── Screenshot_P11/
 └── README.md
 ```
 
@@ -83,7 +77,7 @@ lab10_php_oop/
 3. Buka XAMPP Control Panel.
 4. Jalankan Apache dan MySQL.
 5. Buka database melalui phpMyAdmin.
-6. Pastikan database `latihan1` dan tabel `data_barang` sudah tersedia.
+6. Pastikan database dan tabel `users` sudah tersedia.
 7. Buka folder project menggunakan Visual Studio Code.
 8. Jalankan aplikasi melalui browser dengan alamat berikut:
 
@@ -91,140 +85,144 @@ lab10_php_oop/
 http://localhost/lab10_php_oop/
 ```
 
-## Materi dan Latihan
+Halaman registrasi dapat diakses melalui:
 
-### 1. Class dan Object Mobil
+```text
+http://localhost/lab10_php_oop/?page=auth/register
+```
 
-Membuat class `Mobil` dengan property warna, merek, dan harga. Class dilengkapi constructor serta method untuk menampilkan informasi dan mengubah warna mobil.
+## Materi dan Implementasi
 
-### 2. Class dan Object Mahasiswa
+### 1. Database Pengguna
 
-Menerapkan konsep class dan object untuk mengelola data mahasiswa menggunakan property dan method.
+Membuat tabel `users` untuk menyimpan informasi akun pengguna yang terdiri dari data identitas, email, password, dan role.
 
-### 3. Class Form
+### 2. Class Auth
 
-Membuat class `Form` untuk membangun elemen formulir input agar kode lebih terstruktur dan dapat digunakan kembali.
+Membuat class `Auth` untuk mengelola proses autentikasi pengguna. Class ini memiliki beberapa method, yaitu:
 
-### 4. Penggunaan Form
+- `check()` — memeriksa apakah pengguna sudah login.
+- `user()` — mengambil informasi pengguna yang sedang login.
+- `requireLogin()` — membatasi akses halaman bagi pengguna yang belum login.
+- `requireRole()` — memeriksa hak akses berdasarkan role pengguna.
 
-Menggunakan class Form pada halaman input dan memproses data yang dikirimkan melalui formulir.
+### 3. Registrasi Pengguna
 
-### 5. Class Database
+Membuat halaman registrasi untuk menambahkan akun baru. Data yang dimasukkan berupa nama, email, password, dan konfirmasi password. Akun yang didaftarkan melalui formulir registrasi menggunakan role `user`.
 
-Membuat dan menguji class `Database` untuk mengelola koneksi serta operasi terhadap database MySQL.
+### 4. Login
 
-## Framework Modular
+Menerapkan proses login menggunakan email dan password yang telah terdaftar. Sistem memeriksa data akun sebelum memberikan akses kepada pengguna.
 
-### 1. Struktur Direktori
+### 5. Manajemen Session
 
-Menyusun project ke dalam beberapa folder berdasarkan fungsinya, seperti `class`, `modules`, `template`, `assets`, dan `latihan`.
+Menggunakan session PHP untuk menyimpan informasi pengguna yang sedang login sehingga status autentikasi dapat digunakan ketika berpindah halaman.
 
-### 2. Template
+### 6. Logout
 
-Memisahkan komponen tampilan menjadi `header.php`, `sidebar.php`, dan `footer.php` agar dapat digunakan bersama pada halaman aplikasi.
+Menerapkan proses logout untuk mengakhiri session pengguna dan mengarahkan kembali ke halaman login.
 
-### 3. Routing
+### 7. Dashboard
 
-Menggunakan `index.php` sebagai pengatur halaman. Parameter halaman digunakan untuk mengarahkan pengguna ke modul yang sesuai.
+Membuat halaman dashboard yang menampilkan informasi pengguna berupa nama, email, dan role setelah berhasil login.
 
-### 4. Halaman 404
+### 8. Pembatasan Hak Akses
 
-Menyiapkan penanganan halaman 404 ketika pengguna mengakses rute yang tidak tersedia.
+Menerapkan pembatasan akses halaman berdasarkan status login dan role pengguna.
 
-## Integrasi CRUD Barang
+Role admin diberikan akses untuk mengelola data barang, sedangkan role user tidak diperbolehkan mengakses fitur khusus admin seperti tambah, ubah, dan hapus barang.
 
-Aplikasi CRUD barang menggunakan database `latihan1` dengan tabel `data_barang`. Tabel tersebut menyimpan informasi berupa ID barang, nama, kategori, harga jual, harga beli, stok, dan gambar.
+## Pengujian Aplikasi
 
-Fitur yang diterapkan meliputi:
+Pengujian dilakukan untuk memastikan fitur autentikasi dan pembatasan hak akses dapat berjalan sesuai fungsinya.
 
-- **Create** — menambahkan data barang baru melalui formulir.
-- **Read** — menampilkan daftar barang dari database.
-- **Update** — mengubah informasi barang berdasarkan ID.
-- **Delete** — menghapus data barang dengan konfirmasi sebelum proses dilakukan.
+Pengujian yang dilakukan meliputi:
 
-Halaman CRUD ditempatkan di dalam folder `modules/barang`, sedangkan operasi database dikelola melalui class `Database`.
+- Pengujian registrasi akun pengguna.
+- Pemeriksaan data pengguna yang tersimpan di database.
+- Pengujian login menggunakan akun terdaftar.
+- Pengujian tampilan dashboard setelah login.
+- Pengujian logout dan pengalihan ke halaman login.
+- Pengujian hak akses admin terhadap fitur pengelolaan barang.
+- Pengujian pembatasan akses user terhadap fitur pengelolaan barang.
 
 ## Dokumentasi Hasil Praktikum
 
-Screenshot hasil pengerjaan disimpan di folder `Screenshot/`.
+Screenshot hasil pengerjaan Praktikum 11 disimpan secara terpisah di folder `Screenshot_P11/` agar tidak tercampur dengan dokumentasi Praktikum 10.
 
-### Hasil Latihan PHP OOP
+### 1. Struktur Database dan Project
 
-**ss1 — Class dan Object Mobil**
+**ss1 — Struktur Tabel Users**
 
-![ss1](Screenshot/ss1.png)
+Menampilkan struktur tabel `users` yang digunakan untuk menyimpan data pengguna.
 
-**ss2 — Class dan Object Mahasiswa**
+![ss1](Screenshot_P11/ss1-struktur-tabel-users.png)
 
-![ss2](Screenshot/ss2.png)
+**ss2 — Struktur Folder Project**
 
-**ss3 — Class Form**
+Menampilkan susunan folder dan file project setelah pengembangan Praktikum 11.
 
-![ss3](Screenshot/ss3.png)
+![ss2](Screenshot_P11/ss2-struktur-folder-project.png)
 
-**ss4 — Penggunaan Form**
+### 2. Pengujian Registrasi
 
-![ss4](Screenshot/ss4.png)
+**ss3 — Registrasi Pengguna**
 
-**ss5 — Pengujian Database**
+Menampilkan proses registrasi akun pengguna melalui halaman aplikasi.
 
-![ss5](Screenshot/ss5.png)
+![ss3](Screenshot_P11/ss3-registrasi.png)
 
-### Hasil Framework Modular
+**ss4 — Data Pengguna di Database**
 
-**ss6 — Struktur Direktori Project**
+Menampilkan data pengguna yang berhasil disimpan pada tabel `users`.
 
-![ss6](Screenshot/ss6.png)
+![ss4](Screenshot_P11/ss4-data-pengguna-database.png)
 
-**ss7 — Penerapan Template**
+### 3. Pengujian Login dan Dashboard
 
-![ss7](Screenshot/ss7.png)
+**ss5 — Login Berhasil**
 
-**ss8 — Pengujian Routing**
+Menampilkan proses login menggunakan akun yang telah didaftarkan.
 
-![ss8](Screenshot/ss8.png)
+![ss5](Screenshot_P11/ss5-login-berhasil.png)
 
-**ss9 — Halaman 404**
+**ss6 — Dashboard Pengguna**
 
-![ss9](Screenshot/ss9.png)
+Menampilkan halaman dashboard setelah pengguna berhasil melakukan login.
 
-### Hasil Integrasi CRUD Barang
+![ss6](Screenshot_P11/ss6-dashboard-login.png)
 
-**ss10 — Daftar Data Barang**
+### 4. Pengujian Logout dan Hak Akses
 
-![ss10](Screenshot/ss10.png)
+**ss7 — Logout ke Halaman Login**
 
-**ss11 — Form Tambah Barang**
+Menampilkan kondisi aplikasi setelah pengguna melakukan logout dan diarahkan kembali ke halaman login.
 
-![ss11](Screenshot/ss11.png)
+![ss7](Screenshot_P11/ss7-logout-menu-login.png)
 
-**ss12 — Hasil Penambahan Barang**
+**ss8a — Admin Berhasil Mengakses Fitur Barang**
 
-![ss12](Screenshot/ss12.png)
+Menampilkan hasil pengujian hak akses admin dalam mengakses fitur pengelolaan data barang.
 
-**ss13 — Form Ubah Barang**
+![ss8a](Screenshot_P11/ss8a-admin-akses-fitur-barang.png)
 
-![ss13](Screenshot/ss13.png)
+**ss8b — User Tidak Bisa Mengedit Barang**
 
-**ss14 — Hasil Perubahan Barang**
+Menampilkan hasil pengujian pembatasan hak akses ketika pengguna dengan role user mencoba mengakses fitur edit barang.
 
-![ss14](Screenshot/ss14.png)
-
-**ss15 — Hasil Penghapusan Barang**
-
-![ss15](Screenshot/ss15.png)
+![ss8b](Screenshot_P11/ss8b-user-ditolak-edit-barang.png)
 
 ## Kesimpulan
 
-Praktikum PHP OOP dan Framework Modular memberikan pemahaman mengenai penerapan konsep OOP dalam PHP, penggunaan class library, pengolahan form, serta pengelolaan database. Selain itu, melalui penyusunan framework modular, saya memahami cara memisahkan bagian aplikasi berdasarkan fungsinya, menggunakan template bersama, dan mengatur halaman melalui routing.
+Praktikum Autentikasi dan Manajemen Sesi PHP memberikan pemahaman mengenai proses pengelolaan akun pengguna dalam aplikasi web. Melalui praktikum ini, saya mempelajari cara membuat fitur registrasi, login, logout, serta menggunakan session untuk mempertahankan status login pengguna.
 
-Penerapan konsep tersebut pada aplikasi CRUD barang juga memberikan pengalaman dalam mengelola data menggunakan PHP dan MySQL dengan struktur project yang lebih terorganisir.
+Selain itu, penerapan pembatasan hak akses berdasarkan role admin dan user memberikan pemahaman mengenai pentingnya keamanan aplikasi web agar setiap pengguna hanya dapat mengakses fitur sesuai dengan hak akses yang dimilikinya.
 
 ## Repository
 
 Repository GitHub praktikum: **`lab10_php_oop`**
 
-Repository ini digunakan untuk menyimpan source code, folder screenshot, dan dokumentasi hasil pengerjaan Praktikum 10 — PHP OOP dan Framework Modular.
+Repository ini digunakan untuk menyimpan source code, folder screenshot, dan dokumentasi hasil pengerjaan Praktikum 11 — Autentikasi dan Manajemen Sesi PHP.
 
 ---
 
